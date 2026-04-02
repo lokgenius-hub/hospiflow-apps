@@ -1,0 +1,59 @@
+{
+  "name": "hospiflow-app",
+  "version": "1.0.0",
+  "description": "HospiFlow — Offline-first hospitality management",
+  "main": "main.js",
+  "author": "Gentech Consultancy Services",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start":     "electron .",
+    "dev":       "electron . --dev",
+    "dist":      "electron-builder --win --mac --linux",
+    "dist:win":  "electron-builder --win",
+    "dist:mac":  "electron-builder --mac",
+    "dist:linux":"electron-builder --linux",
+    "pack":      "electron-builder --dir"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron":         "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId":       "in.gentechcs.hospiflow",
+    "productName": "HospiFlow",
+    "copyright":   "Copyright © 2026 Gentech Consultancy Services",
+    "asar": true,
+    "extraResources": [
+      { "from": "admin-config.json", "to": "admin-config.json" },
+      { "from": "resources/web",     "to": "web", "filter": ["**/*"] }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "category": "public.app-category.business",
+      "artifactName": "${productName}-${version}.${ext}"
+    },
+    "linux": {
+      "target": [{ "target": "AppImage", "arch": ["x64"] }],
+      "category": "Office",
+      "artifactName": "${productName}-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HospiFlow"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "publish": null
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+electron/dist/
+electron/resources/web/
+.env.local
+*.log
+dist/
+out/
+userguides/

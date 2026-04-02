@@ -1,0 +1,10 @@
+{
+  "siteName":    "HospiFlow Restaurant POS",
+  "productId":   "restaurant-pos",
+  "features":    "pos,coins",
+  "downloadUrl": "https://gentechcs.in/download",
+  "themeColor":  "#0066CC",
+  "supabaseUrl":  "",
+  "supabaseAnonKey": "",
+  "tenantId":    ""
+}

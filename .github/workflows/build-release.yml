@@ -1,0 +1,79 @@
+name: Build & Release HospiFlow Installers
+
+on:
+  push:
+    tags:
+      - 'v*'         # triggers on: git tag v1.0.0 && git push --tags
+  workflow_dispatch:  # also allows manual trigger from GitHub Actions UI
+    inputs:
+      product:
+        description: 'Product ID to build (leave empty for ALL)'
+        required: false
+        default: ''
+
+jobs:
+  build-windows:
+    name: Build Windows Installers
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout hospiflow-apps
+        uses: actions/checkout@v4
+
+      - name: Checkout mycombo (source code)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/mycombo
+          path: ../mycombo
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: '../mycombo/package-lock.json'
+
+      - name: Install mycombo dependencies
+        working-directory: ../mycombo
+        run: npm ci
+
+      - name: Write mycombo .env.local
+        working-directory: ../mycombo
+        run: |
+          echo "NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" >> .env.local
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" >> .env.local
+          echo "NEXT_PUBLIC_TENANT_ID=hospiflow" >> .env.local
+
+      - name: Install Electron dependencies
+        working-directory: electron
+        run: npm ci
+
+      - name: Build all products (Windows)
+        shell: bash
+        run: |
+          PRODUCT="${{ github.event.inputs.product }}"
+          chmod +x build-product.sh build-all.sh
+          if [ -n "$PRODUCT" ]; then
+            ./build-product.sh "$PRODUCT" --win
+          else
+            ./build-all.sh --win
+          fi
+
+      - name: Upload installers as release assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: electron/dist/*.exe
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload as build artifacts (non-tag runs)
+        uses: actions/upload-artifact@v4
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        with:
+          name: windows-installers
+          path: electron/dist/*.exe
+          retention-days: 7

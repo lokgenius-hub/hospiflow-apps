@@ -1,0 +1,146 @@
+[
+  {
+    "id": "restaurant-pos",
+    "name": "Restaurant POS",
+    "tagline": "Billing, KOT & loyalty for restaurants",
+    "features": "pos,coins",
+    "category": "solo",
+    "color": "#FF6600",
+    "icon": "Utensils",
+    "includes": [
+      "POS Terminal (billing, cash/UPI/card)",
+      "KOT Kitchen Display",
+      "Table Management",
+      "Sales Reports",
+      "Loyalty Coins & Rewards",
+      "Menu Management",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~95 MB",
+    "exe": "HospiFlow-Restaurant-POS-Setup.exe"
+  },
+  {
+    "id": "hotel-manager",
+    "name": "Hotel Manager",
+    "tagline": "Room bookings, check-in/out & staff",
+    "features": "hotel,staff",
+    "category": "solo",
+    "color": "#0066CC",
+    "icon": "BedDouble",
+    "includes": [
+      "Room Management (check-in, check-out)",
+      "Booking Calendar",
+      "Housekeeping Status",
+      "Staff Roster & Attendance",
+      "Expenses Tracker",
+      "Inventory Management",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~95 MB",
+    "exe": "HospiFlow-Hotel-Manager-Setup.exe"
+  },
+  {
+    "id": "staff-inventory",
+    "name": "Staff & Inventory",
+    "tagline": "HR, attendance, stock & expenses",
+    "features": "staff",
+    "category": "solo",
+    "color": "#16A34A",
+    "icon": "Users",
+    "includes": [
+      "Staff Management & Roles",
+      "Attendance Tracking",
+      "Salary & Expense Reports",
+      "Inventory / Stock Management",
+      "Low-Stock Alerts",
+      "Purchase Orders",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~90 MB",
+    "exe": "HospiFlow-Staff-Inventory-Setup.exe"
+  },
+  {
+    "id": "restaurant-starter",
+    "name": "Restaurant Starter",
+    "tagline": "POS + KOT + Coins — everything to start",
+    "features": "pos,coins,restaurant",
+    "category": "bundle",
+    "color": "#FF6600",
+    "icon": "Zap",
+    "includes": [
+      "All Restaurant POS features",
+      "Online Order Management",
+      "QR Menu (customer self-ordering)",
+      "Loyalty Coins & Rewards",
+      "WhatsApp order notifications",
+      "Daily sales summary",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~95 MB",
+    "exe": "HospiFlow-Restaurant-Starter-Setup.exe"
+  },
+  {
+    "id": "restaurant-pro",
+    "name": "Restaurant Pro",
+    "tagline": "Full restaurant operations suite",
+    "features": "pos,coins,restaurant,staff",
+    "category": "bundle",
+    "color": "#9333EA",
+    "icon": "TrendingUp",
+    "popular": true,
+    "includes": [
+      "All Restaurant Starter features",
+      "Staff Management & Payroll",
+      "Inventory & Stock Alerts",
+      "Expense Tracking",
+      "Online Orders (Zomato/Swiggy webhook)",
+      "Customer loyalty program",
+      "Advanced reports",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~95 MB",
+    "exe": "HospiFlow-Restaurant-Pro-Setup.exe"
+  },
+  {
+    "id": "hotel-plus",
+    "name": "Hotel Plus",
+    "tagline": "Hotel + in-house restaurant + full ops",
+    "features": "hotel,pos,coins,staff,events",
+    "category": "bundle",
+    "color": "#0066CC",
+    "icon": "Building2",
+    "popular": true,
+    "includes": [
+      "All Hotel Manager features",
+      "Restaurant POS & KOT",
+      "Events & Banquet Bookings",
+      "Loyalty Coins",
+      "Staff + Inventory",
+      "Unified booking calendar",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~95 MB",
+    "exe": "HospiFlow-Hotel-Plus-Setup.exe"
+  },
+  {
+    "id": "full-suite",
+    "name": "Full Suite",
+    "tagline": "Every module — hotel, restaurant & beyond",
+    "features": "hotel,events,travel,restaurant,pos,coins,staff",
+    "category": "bundle",
+    "color": "#c9a84c",
+    "icon": "Crown",
+    "includes": [
+      "Everything in Hotel Plus",
+      "Travel Package Management",
+      "Blog & Gallery admin",
+      "Events & Venue CRM",
+      "Testimonials Manager",
+      "All reports & exports",
+      "Priority support",
+      "Offline — syncs on reconnect"
+    ],
+    "size": "~100 MB",
+    "exe": "HospiFlow-Full-Suite-Setup.exe"
+  }
+]
